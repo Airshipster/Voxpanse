@@ -5,24 +5,21 @@
   const media = window.matchMedia('(prefers-reduced-motion: no-preference)');
   const orbit = figure.querySelector('.signal-orbit');
   if (orbit) {
-    const cuts = [...orbit.querySelectorAll('[data-orbit-cut]')];
-    const labels = cuts.map(cut => orbit.querySelector('[data-orbit-label="' + cut.dataset.orbitCut + '"]'));
-    const fitCuts = () => {
-      const width = orbit.clientWidth;
-      if (!width) return;
-      const maxRadius = labels.reduce((max, label) => label ? Math.max(max, Math.hypot(label.offsetWidth, label.offsetHeight) / 2 + 2) : max, 0);
-      if (!maxRadius) return;
-      cuts.forEach(cut => cut.setAttribute('r', String(maxRadius * 1290 / width)));
+    const labels = [...orbit.querySelectorAll('[data-orbit-label]')];
+    const fitDiscs = () => {
+      const sizes = labels.map(label => Math.hypot(label.offsetWidth, label.offsetHeight)).filter(Boolean);
+      if (!sizes.length) return;
+      orbit.style.setProperty('--orbit-disc-size', Math.ceil(Math.max(...sizes) + 8) + 'px');
     };
-    fitCuts();
+    fitDiscs();
     if (typeof window.ResizeObserver === 'function') {
-      const observer = new window.ResizeObserver(fitCuts);
+      const observer = new window.ResizeObserver(fitDiscs);
       observer.observe(orbit);
-      labels.filter(Boolean).forEach(label => observer.observe(label));
-    } else if (window.addEventListener) {
-      window.addEventListener('resize', fitCuts);
+      labels.forEach(label => observer.observe(label));
+    } else {
+      window.addEventListener('resize', fitDiscs);
     }
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitCuts);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitDiscs);
   }
   let paused = false;
   function sync() {
