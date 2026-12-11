@@ -10,16 +10,9 @@
     const fitCuts = () => {
       const width = orbit.clientWidth;
       if (!width) return;
-      cuts.forEach((cut, index) => {
-        const label = labels[index];
-        if (!label) return;
-        const w = (label.offsetWidth + 4) * 1000 / width;
-        const h = (label.offsetHeight + 4) * 1000 / width;
-        cut.setAttribute('x', String(Number(cut.dataset.cx) - w / 2));
-        cut.setAttribute('y', String(Number(cut.dataset.cy) - h / 2));
-        cut.setAttribute('width', String(w));
-        cut.setAttribute('height', String(h));
-      });
+      const maxRadius = labels.reduce((max, label) => label ? Math.max(max, Math.hypot(label.offsetWidth, label.offsetHeight) / 2 + 2) : max, 0);
+      if (!maxRadius) return;
+      cuts.forEach(cut => cut.setAttribute('r', String(maxRadius * 1290 / width)));
     };
     fitCuts();
     if (typeof window.ResizeObserver === 'function') {
