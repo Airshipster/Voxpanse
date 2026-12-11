@@ -57,26 +57,28 @@
 .signal-contact-zone .contact-section{border-top:0}
 .signal .choice-state{transition:transform .22s ease,background-color .22s ease}
 .signal .route-choice:hover .choice-state{transform:scale(1.15)}
-.signal-mark{position:relative;display:flex;align-items:center;gap:8px;width:max-content;height:42px;margin:0 0 22px;color:currentColor;pointer-events:none}
+.signal-mark{position:relative;display:flex;align-items:center;gap:10px;width:max-content;height:52px;margin:0 0 22px;color:currentColor;pointer-events:none}
 .signal-mark i{display:block;flex:none}
-.mark-echo{width:68px;color:#ef7956}
-.mark-echo i{position:absolute;left:20px;width:28px;height:28px;border:1.5px solid currentColor;border-radius:50%;opacity:.65}
+.mark-echo{width:84px;color:#ef7956}
+.mark-echo i{position:absolute;left:24px;width:36px;height:36px;border:1.5px solid currentColor;border-radius:50%;opacity:.65}
 .signal-motion-enabled .motion-active .mark-echo i{animation:mark-echo 3.6s ease-out infinite}
 .mark-echo i:nth-child(2){animation-delay:-1.2s!important}.mark-echo i:nth-child(3){animation-delay:-2.4s!important}
 @keyframes mark-echo{0%{transform:scale(.45);opacity:0}20%{opacity:.9}100%{transform:scale(1.65);opacity:0}}
-.mark-nodes{gap:8px}
-.mark-nodes i,.mark-route i,.mark-footer i{width:12px;height:12px;border:1.5px solid currentColor;border-radius:50%}
+.mark-nodes{gap:14px}
+.mark-nodes::before{content:'';position:absolute;left:14px;right:14px;top:50%;height:1px;background:currentColor;opacity:.45}
+.mark-nodes i{position:relative;width:28px;height:28px;border:1.5px solid currentColor;border-radius:50%}
+.mark-route i,.mark-footer i{width:16px;height:16px;border:1.5px solid currentColor;border-radius:50%}
 .signal-motion-enabled .motion-active .mark-nodes i,.signal-motion-enabled .motion-active .mark-route i,.signal-motion-enabled .motion-active .mark-footer i{animation:mark-nodes 2.4s ease-in-out infinite}
 .signal-motion-enabled .motion-active .mark-nodes i:nth-child(2),.signal-motion-enabled .motion-active .mark-route i:nth-child(2),.signal-motion-enabled .motion-active .mark-footer i:nth-child(2){animation-delay:-1.6s}
 .signal-motion-enabled .motion-active .mark-nodes i:nth-child(3),.signal-motion-enabled .motion-active .mark-route i:nth-child(3),.signal-motion-enabled .motion-active .mark-footer i:nth-child(3){animation-delay:-.8s}
 @keyframes mark-nodes{0%,100%{background:transparent}45%,60%{background:currentColor}}
-.mark-control{width:38px;height:38px;border:1.5px solid #ef7956;border-radius:50%;color:#ef7956}
+.mark-control{width:48px;height:48px;border:1.5px solid #ef7956;border-radius:50%;color:#ef7956}
 .mark-control i{position:absolute;inset:-1.5px;border:2px solid transparent;border-top-color:currentColor;border-radius:50%}
 .mark-control::after{content:'';width:7px;height:7px;border-radius:50%;background:currentColor;margin:auto}
 .signal-motion-enabled .motion-active .mark-control i{animation:orbit-clockwise 5s linear infinite}
 .mark-route{position:absolute;top:45px;right:max(48px,calc((100% - 1420px)/2));margin:0}
 .mark-contact{gap:5px;color:#ef7956}
-.mark-contact i{width:5px;height:28px;background:currentColor;transform-origin:center}
+.mark-contact i{width:6px;height:36px;background:currentColor;transform-origin:center}
 .signal-motion-enabled .motion-active .mark-contact i{animation:signal-sound 2s ease-in-out infinite}
 .mark-contact i:nth-child(2){animation-delay:-.65s!important}.mark-contact i:nth-child(3){animation-delay:-1.3s!important}
 .signal-footer-motion{position:relative}
