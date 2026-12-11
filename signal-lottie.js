@@ -29,6 +29,7 @@
     entry.animation = animation;
     animation.addEventListener('DOMLoaded', () => {
       entry.ready = true;
+      entry.animation.setSubframe(true);
       entry.animation.setSpeed(Number(entry.element.dataset.speed || .35));
       sync(entry);
     });
